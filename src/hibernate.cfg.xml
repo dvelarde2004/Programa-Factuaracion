@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Conexión a MySQL -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/facturacion_local?useSSL=false&amp;serverTimezone=UTC
+        </property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">1234</property>
+
+        <!-- Dialecto -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+        <!-- Mostrar SQL por consola -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Actualizar esquema (para desarrollo) -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Pool básico de conexiones -->
+        <property name="hibernate.connection.pool_size">5</property>
+
+        <!-- Clases mapeadas -->
+        <mapping class="model.entity.Cliente"/>
+        <mapping class="model.entity.Proveedor"/>
+        <mapping class="model.entity.Articulo"/>
+        <mapping class="model.entity.Albaran"/>
+        <mapping class="model.entity.AlbaranLinea"/>
+        <mapping class="model.entity.Factura"/>
+        <mapping class="model.entity.FacturaLinea"/>
+
+    </session-factory>
+</hibernate-configuration>
